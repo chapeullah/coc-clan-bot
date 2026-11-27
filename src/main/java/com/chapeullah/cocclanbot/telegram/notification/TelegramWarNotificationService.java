@@ -34,8 +34,7 @@ public class TelegramWarNotificationService {
 
     private static final Map<TelegramWarNotificationType, String> WAR_NOTIFICATION_TYPES = Map.of(
             TelegramWarNotificationType.PREPARATION, "⏳ Подготовка к войне",
-            TelegramWarNotificationType.FIRST_ATTACK, "⚔️ Война началась",
-            TelegramWarNotificationType.SECOND_ATTACK, "🔔 Напоминание о второй атаке");
+            TelegramWarNotificationType.FIRST_ATTACK, "⚔️ Война началась");
 
     public void sendError(String operation, Exception exception) {
         Long systemUserId = telegramProperties.getSystemUserId().orElse(null);
@@ -130,7 +129,7 @@ public class TelegramWarNotificationService {
         if (now.isBefore(war.getStartTime())) {
             return Optional.of(TelegramWarNotificationType.PREPARATION);
         }
-        return Optional.of(TelegramWarNotificationType.SECOND_ATTACK);
+        return Optional.of(TelegramWarNotificationType.FIRST_ATTACK);
     }
 
 }
