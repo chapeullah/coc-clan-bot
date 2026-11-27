@@ -296,6 +296,12 @@ public class WarRatingService {
                             .formatted(attack.getAttackerTag(), attack.getAttackOrder(), stars, destructionPercentage));
         }
 
+        double coefficient = getCoefficient(attack, stars);
+
+        return (stars + destructionPercentage / 100.0) / 4.0 * coefficient;
+    }
+
+    private static double getCoefficient(WarAttack attack, int stars) {
         double coefficient = 1.0;
         Integer attackerTownHallLevel = attack.getAttackerTownHallLevel();
         Integer defenderTownHallLevel = attack.getDefenderTownHallLevel();
@@ -309,8 +315,7 @@ public class WarRatingService {
                 coefficient -= (stars == 3 ? 0.10 : 0.20) * levels;
             }
         }
-
-        return (stars + destructionPercentage / 100.0) / 4.0 * coefficient;
+        return coefficient;
     }
 
     public WarAverages calculateWarAverages(@NonNull War war) {

@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Objects;
@@ -130,9 +129,6 @@ public class TelegramWarNotificationService {
 
         if (now.isBefore(war.getStartTime())) {
             return Optional.of(TelegramWarNotificationType.PREPARATION);
-        }
-        if (now.isBefore(war.getStartTime().plus(Duration.ofHours(12)))) {
-            return Optional.of(TelegramWarNotificationType.FIRST_ATTACK);
         }
         return Optional.of(TelegramWarNotificationType.SECOND_ATTACK);
     }
